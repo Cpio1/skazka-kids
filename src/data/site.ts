@@ -122,3 +122,6 @@ export type SiteDocument = {
  * },
  */
 export const documents: SiteDocument[] = [];
+
+/** Папка Google Drive с документами детского сада (открыта для просмотра по ссылке). */
+export const documentsFolderUrl = "https://drive.google.com/drive/folders/17NxmFnj-TBAkEBBY5BQXGhmQAjcBRDzo?usp=sharing";

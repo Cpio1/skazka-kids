@@ -2,7 +2,7 @@
 
 import { asset } from "@/lib/paths";
 import { Clock3, Download, ExternalLink, FileText, FileType2, FolderOpen, Link2, MessageCircle, type LucideIcon } from "lucide-react";
-import { documents, type DocumentKind } from "@/data/site";
+import { documents, documentsFolderUrl, type DocumentKind } from "@/data/site";
 import { useLanguage } from "@/i18n/LanguageProvider";
 import { SectionHeading } from "../ui/SectionHeading";
 import { Cloud, Sparkle, Star, Wave } from "../decor/Shapes";
@@ -117,13 +117,25 @@ export function Documents() {
                 </span>
                 <h3 className="mt-2.5 text-lg leading-snug font-bold text-ink sm:text-xl">{d.emptyTitle}</h3>
                 <p className="mt-1.5 text-[0.95rem] leading-relaxed text-ink-soft">{d.emptyText}</p>
-                <a
-                  href="#contacts"
-                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-lavender-deep px-5 py-2.5 text-[0.95rem] font-extrabold text-white transition-colors hover:bg-[#523a9c]"
-                >
-                  <MessageCircle className="size-4.5" aria-hidden />
-                  {d.emptyCta}
-                </a>
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
+                  <a
+                    href={documentsFolderUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-lavender-deep px-5 py-2.5 text-[0.95rem] font-extrabold text-white shadow-soft transition-colors hover:bg-[#523a9c]"
+                  >
+                    <FolderOpen className="size-4.5" aria-hidden />
+                    {d.viewFolder}
+                    <ExternalLink className="size-3.5 opacity-80" aria-hidden />
+                  </a>
+                  <a
+                    href="#contacts"
+                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-[0.95rem] font-extrabold text-lavender-deep ring-1 ring-lavender transition-colors hover:bg-lavender-soft"
+                  >
+                    <MessageCircle className="size-4.5" aria-hidden />
+                    {d.emptyCta}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
