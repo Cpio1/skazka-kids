@@ -57,8 +57,10 @@ export const viewport: Viewport = {
 /**
  * Выполняется до отрисовки: включает анимации появления и, если пользователь
  * ранее выбрал казахский язык, ненадолго скрывает страницу, пока React применяет перевод.
+ * Страховка: если за 3 с скрипты так и не запустили RevealObserver (не загрузились, ошибка),
+ * класс js снимается и все элементы с data-reveal остаются видимыми.
  */
-const bootstrap = `(function(){var d=document.documentElement;d.classList.add('js');try{if(localStorage.getItem(${JSON.stringify(
+const bootstrap = `(function(){var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.remove('js')},3000);try{if(localStorage.getItem(${JSON.stringify(
   LANG_STORAGE_KEY,
 )})==='kk'){d.lang='kk';d.classList.add('lang-pending');setTimeout(function(){d.classList.remove('lang-pending')},1500)}}catch(e){}})()`;
 

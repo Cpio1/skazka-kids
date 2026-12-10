@@ -1,10 +1,10 @@
 // Локальный просмотр собранного сайта из out/ так, как он будет открываться на GitHub Pages:
-// http://localhost:4173/skazka-kids/
+// http://localhost:4173/ (подпуть можно задать через BASE_PATH)
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 
-const BASE = process.env.BASE_PATH ?? "/skazka-kids";
+const BASE = process.env.BASE_PATH ?? "";
 const PORT = Number(process.env.PORT ?? 4173);
 const ROOT = join(process.cwd(), "out");
 const types = {

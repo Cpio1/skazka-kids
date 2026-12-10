@@ -63,7 +63,7 @@ public/
 
 ## Публикация на GitHub Pages
 
-Сайт: **https://cpio1.github.io/skazka-kids/**
+Сайт: **https://skazkasad.edu.kz/** (собственный домен GitHub Pages; https://cpio1.github.io/skazka-kids/ перенаправляет на него)
 
 Публикация автоматическая — `.github/workflows/deploy.yml`:
 
@@ -74,8 +74,8 @@ public/
 
 Как это устроено:
 
-- `next.config.ts`: `output: "export"`, `basePath: "/skazka-kids"` (только при сборке; `npm run dev` работает в корне), `images.unoptimized: true`, `trailingSlash: true`.
+- `next.config.ts`: `output: "export"`, `basePath: ""` — сайт открывается в корне домена (подпуть можно задать через `BASE_PATH`), `images.unoptimized: true`, `trailingSlash: true`.
 - Пути к файлам из `public/` в `next/image` и ссылках на документы оборачиваются в `asset()` из `src/lib/paths.ts` — он добавляет basePath.
-- `npm run preview` — просмотр собранной папки `out/` по адресу http://localhost:4173/skazka-kids/, как на GitHub Pages.
+- `npm run preview` — просмотр собранной папки `out/` по адресу http://localhost:4173/, как на сайте.
 
-Собственный домен: в workflow задать `BASE_PATH: ""` и `SITE_URL: https://ваш-домен`, добавить домен в Settings → Pages.
+Собственный домен `skazkasad.edu.kz` указан в Settings → Pages и в `public/CNAME`; в workflow `BASE_PATH: ""` и `SITE_URL: https://skazkasad.edu.kz`. Если указать подпуть `/skazka-kids` при работе на домене, CSS и JS не загрузятся (404) и страница развалится.
